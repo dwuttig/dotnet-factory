@@ -41,4 +41,5 @@ The hard rules below and `.factory/` win where they differ. Sources and licenses
 - Ask instead of guessing: see `.factory/escalation.md`.
 - Never weaken, skip or delete a test, analyzer or the gate to make it pass.
 - Package versions only in `Directory.Packages.props`. A new package needs human approval.
+- Learn from mistakes through `.factory/lessons.md`. Changes to `AGENTS.md`, `.factory/` and `docs/guidelines/` need human approval.
 - Never commit secrets. Merge or push to `main` only after the human approves.

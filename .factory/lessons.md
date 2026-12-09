@@ -46,3 +46,10 @@ How the factory learns from its mistakes. Append-only.
 - Proposed rule: "A human decision about the process goes into `.factory/` or `AGENTS.md` on the same branch, not only into a spec."
 - Target: `.factory/workflow.md`
 - Status: applied (approved by the human in the project thread, 2026-12-09)
+
+## L-0004 A plan risk quietly weakened an acceptance criterion
+- Source: specs/0003-amount-in-words/review.md B1
+- What went wrong: AC8 says the app stays usable after a failed server call. The plan listed "restart the client if the language load fails" as a risk, and the code followed it, so "Convert" stayed disabled.
+- Proposed rule: "A plan risk that makes an acceptance criterion hold only partly is a question for the human before implementing, not a note."
+- Target: `.factory/roles/planner.md`
+- Status: applied (approved by the human, "1. approved", project thread, 2026-12-09 19:58 UTC)

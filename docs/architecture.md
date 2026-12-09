@@ -1,10 +1,48 @@
 # Architecture
 
+Project references (arrow: "references"; tests excluded):
+
+```mermaid
+flowchart TD
+  Wpf["App.Client.Wpf<br/>views, composition root"]
+  Core["App.Client.Core<br/>view models, no WPF"]
+  Intents["App.Client.Intents<br/>intents, handlers, dispatcher, catalog, gateways"]
+  Contracts["App.Contracts<br/>.proto files"]
+  Server["App.Server<br/>host, gRPC services"]
+  ServerApp["App.Server.Application<br/>business logic"]
+  Wpf --> Core
+  Wpf --> Intents
+  Wpf --> Contracts
+  Core --> Intents
+  Intents --> Contracts
+  Server --> Contracts
+  Server --> ServerApp
 ```
-WPF view -> view model -> IIntentDispatcher -> intent handler -> IGreetingGateway ==gRPC==> GreeterService -> GreetingComposer
- Client.Wpf   Client.Core   \______________________ Client.Intents ______________/           Server           Server.Application
-                                          Contracts (.proto) shared by both sides
+
+Runtime flow of one user action:
+
+```mermaid
+flowchart TD
+  subgraph WpfBox[App.Client.Wpf]
+    View[WPF view]
+  end
+  subgraph CoreBox[App.Client.Core]
+    VM[view model]
+  end
+  subgraph IntentsBox[App.Client.Intents]
+    Dispatcher[IIntentDispatcher] --> Handler[intent handler] --> Gateway["IGreetingGateway<br/>IAmountInWordsGateway"]
+  end
+  subgraph ServerBox[App.Server]
+    Service["GreeterService<br/>AmountInWordsService"]
+  end
+  subgraph ServerAppBox[App.Server.Application]
+    Logic["GreetingComposer<br/>AmountInWordsConverter"]
+  end
+  View -- binding --> VM -- intent --> Dispatcher
+  Gateway == "gRPC (App.Contracts)" ==> Service --> Logic
 ```
+
+The same diagrams appear in `README.md`. Change both together.
 
 - Slices: greeting (spec 0001) and amount in words (spec 0003: `AmountInWordsService` -> `AmountInWordsConverter`).
 - Client and server share only `App.Contracts`.

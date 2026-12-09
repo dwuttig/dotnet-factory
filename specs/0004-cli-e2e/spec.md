@@ -96,6 +96,6 @@ Stated by the human in the project thread, 2026-12-09 20:18 UTC (answers "1, 2 y
 5. Exact intent names and property names (`ConvertAmount --LanguageCode en`), not kebab-case.
 6. Strings plain, everything else JSON.
 
-7. CI: add a Linux job to `azure-pipelines.yml` that runs the e2e tests. Stated by the human, project thread, 2026-12-09 20:32 UTC ("2. add linux"; I read it as item 2 of my Linux answer). The WPF project stays Windows-only; the Windows job and the gate are unchanged.
+7. CI: add a Linux job to `.github/workflows/ci.yml` that runs the e2e tests. Stated by the human, project thread, 2026-12-09 20:32 UTC ("2. add linux"; I read it as item 2 of my Linux answer). The WPF project stays Windows-only; the Windows job and the gate are unchanged.
 
 Spec approved by the human in the project thread, 2026-12-09 20:19 UTC ("approved").

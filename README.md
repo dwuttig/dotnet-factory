@@ -65,10 +65,12 @@ flowchart TD
 - Approve the spec before implementation.
 - Review the pull request before merge.
 
-## Azure DevOps
-1. Create a pipeline from `azure-pipelines.yml`.
-2. For Azure Repos, add it as a **Build Validation** branch policy on `main` (the YAML `pr:` trigger is ignored there).
-3. Require at least one human reviewer and block self-approval.
+## CI (GitHub Actions)
+`.github/workflows/ci.yml` runs on pushes to `main` and `feature/**` and on pull requests. Two independent jobs: `gate` (Windows, `build/verify.ps1`) and `e2e` (Linux, `task e2e`, needs Docker).
+
+Branch protection on `main` (Settings > Branches):
+1. Require a pull request before merging, with at least 1 approval. Do not allow self-approval: the author's own review does not count (tick "Require approval of the most recent reviewable push").
+2. Require status checks `gate` and `e2e` to pass, and the branch to be up to date.
 
 ## Rename
 `App` is a placeholder prefix for folders, projects, namespaces and the solution.

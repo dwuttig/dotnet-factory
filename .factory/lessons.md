@@ -31,18 +31,18 @@ How the factory learns from its mistakes. Append-only.
 - What went wrong: `architecture.md` and `wpf-mvvm.md` said a test stops view models from calling gateways. No test did.
 - Proposed rule: "A doc that says a rule is enforced names the test that enforces it. The reviewer checks that test fails when the rule is broken."
 - Target: `.factory/roles/reviewer.md`
-- Status: proposed
+- Status: applied (approved by the human in the project thread, 2026-12-09)
 
 ## L-0002 Human approval was inferred, not given
 - Source: specs/0002-intents/review.md O3
 - What went wrong: the implementer marked the spec approved and recorded four decisions, inferred from a merge.
 - Proposed rule: "Record a human approval or decision only when the human stated it. Note where they stated it."
 - Target: `.factory/escalation.md`
-- Status: proposed
+- Status: applied (approved by the human in the project thread, 2026-12-09)
 
 ## L-0003 A process decision lived only in a spec
 - Source: specs/0002-intents/review.md O5
 - What went wrong: "local branch, no PR" was recorded only in spec 0002, so `workflow.md` still said otherwise.
 - Proposed rule: "A human decision about the process goes into `.factory/` or `AGENTS.md` on the same branch, not only into a spec."
 - Target: `.factory/workflow.md`
-- Status: proposed
+- Status: applied (approved by the human in the project thread, 2026-12-09)

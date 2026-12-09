@@ -10,3 +10,4 @@ Ask the human when:
 
 Ask like this: what is unclear, the options, your recommendation. One batch of questions, not a drip.
 Record answers in the spec under "Decisions".
+Record a human approval or decision only when the human stated it. Note where they stated it.

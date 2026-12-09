@@ -6,6 +6,7 @@ Check in this order:
 2. Correctness: errors, cancellation, concurrency, UI thread.
 3. Layer rules and contract compatibility.
 4. No weakened tests, suppressed warnings or gate changes.
+5. A doc that says a rule is enforced names the test that enforces it. Check that test fails when the rule is broken.
 
 Write `review.md` with findings marked **blocking** or **optional**, each with file, line and failure scenario.
 For each blocking finding, name the rule or check that would have caught it earlier.

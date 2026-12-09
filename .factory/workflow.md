@@ -16,4 +16,5 @@ State lives in files under `specs/NNNN-short-name/`, so any agent or session can
 - Branch: `feature/NNNN-short-name`. No pull requests: merge into `main` only after the human approves.
 - Run the review in a fresh session or subagent, so the author does not grade its own work.
 - After 3 verify/review rounds without success, stop and escalate.
+- A human decision about the process goes into `.factory/` or `AGENTS.md` on the same branch, not only into a spec.
 - Trivial fixes (typo, one-line bug with a test) may skip steps 1 and 2.

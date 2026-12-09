@@ -7,7 +7,11 @@ How the factory learns from its mistakes. Append-only.
   Skip it when the fix itself already adds a test or check that catches the mistake next time.
 - An entry proposes one rule and the file it goes into (`AGENTS.md`, `.factory/`, `docs/guidelines/`).
   Prefer a rule a test, analyzer or the gate can check over prose (ADR 0001).
-- Agents only write status `proposed`. The human sets `approved` or `rejected` at hand-over.
+- The author writes status `proposed`. Who may approve depends on the rule:
+  - Adds a check only (a test, an analyzer, a gate step): the reviewer, in a fresh session, may set `approved`.
+  - Prose rule or process change: only the human sets `approved` or `rejected`, at hand-over.
+  - Loosens a rule, test, analyzer or the gate: never approved by an agent.
+- An approval names who gave it and where, for example `Status: approved (reviewer, specs/0004-x/review.md)`.
 - Apply an approved rule on the same branch, run the gate, then set `applied` with the target file.
 - A lesson never loosens the gate, a test or an analyzer.
 - Do not read this log for rules. Applied rules live in their target files.
@@ -19,7 +23,7 @@ How the factory learns from its mistakes. Append-only.
 - What went wrong: one or two sentences
 - Proposed rule: the exact sentence to add
 - Target: file
-- Status: proposed | approved | rejected | applied
+- Status: proposed | approved (by whom, where) | rejected | applied
 ```
 
 ## L-0001 Docs claimed a rule was enforced, but no test checked it

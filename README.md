@@ -17,6 +17,7 @@ Project references (arrow: "references"; tests excluded):
 ```mermaid
 flowchart TD
   Wpf["App.Client.Wpf<br/>views, composition root"]
+  Cli["App.Client.Cli<br/>command line, composition root"]
   Core["App.Client.Core<br/>view models, no WPF"]
   Intents["App.Client.Intents<br/>intents, handlers, dispatcher, catalog, gateways"]
   Contracts["App.Contracts<br/>.proto files"]
@@ -25,6 +26,8 @@ flowchart TD
   Wpf --> Core
   Wpf --> Intents
   Wpf --> Contracts
+  Cli --> Intents
+  Cli --> Contracts
   Core --> Intents
   Intents --> Contracts
   Server --> Contracts
@@ -37,6 +40,9 @@ Runtime flow of one user action:
 flowchart TD
   subgraph WpfBox[App.Client.Wpf]
     View[WPF view]
+  end
+  subgraph CliBox[App.Client.Cli]
+    Command[CLI command]
   end
   subgraph CoreBox[App.Client.Core]
     VM[view model]
@@ -51,6 +57,7 @@ flowchart TD
     Logic["GreetingComposer<br/>AmountInWordsConverter"]
   end
   View -- binding --> VM -- intent --> Dispatcher
+  Command -- intent --> Dispatcher
   Gateway == "gRPC (App.Contracts)" ==> Service --> Logic
 ```
 

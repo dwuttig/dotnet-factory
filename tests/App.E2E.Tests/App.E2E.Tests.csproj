@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Testcontainers" />
+    <!-- Only to get the CLI build output; tests run it as a process and use no code from it. -->
+    <ProjectReference Include="..\..\src\App.Client.Cli\App.Client.Cli.csproj" />
+  </ItemGroup>
+</Project>

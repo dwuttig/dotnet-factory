@@ -11,5 +11,5 @@ function Invoke-Step([string]$Name, [scriptblock]$Command) {
 Invoke-Step 'restore' { dotnet restore App.slnx }
 Invoke-Step 'format'  { dotnet format App.slnx --verify-no-changes --no-restore }
 Invoke-Step 'build'   { dotnet build App.slnx -c Release --no-restore }
-Invoke-Step 'test'    { dotnet test App.slnx -c Release --no-build --logger trx }
+Invoke-Step 'test'    { dotnet test App.slnx -c Release --no-build --filter "TestCategory!=E2E" --logger trx }
 Write-Host 'GATE PASSED'

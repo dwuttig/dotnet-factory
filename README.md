@@ -61,6 +61,88 @@ flowchart TD
   Gateway == "gRPC (App.Contracts)" ==> Service --> Logic
 ```
 
+## CLI
+`App.Client.Cli` runs the same intents as the WPF client from a shell.
+
+1. Start the server in one terminal. It listens on `https://localhost:7100`, the CLI default:
+   ```powershell
+   dotnet run --project src/App.Server
+   ```
+   Or use Docker (plain HTTP/2 on port 8080, so pass `--server`):
+   ```powershell
+   docker build -f src/App.Server/Dockerfile -t app-server .
+   docker run --rm -p 8080:8080 app-server
+   ```
+2. Run a command, either way:
+   ```powershell
+   dotnet run --project src/App.Client.Cli -- list
+   dotnet build src/App.Client.Cli -c Release
+   .\src\App.Client.Cli\bin\Release\net10.0\App.Client.Cli.exe list
+   ```
+   To get a standalone folder: `dotnet publish src/App.Client.Cli -c Release -o out`. It needs the .NET 10 runtime.
+
+The examples below use `App.Client.Cli` for either form. Parameter names are not case-sensitive.
+
+```text
+> App.Client.Cli list
+ConvertAmount	Convert amount	Asks the server to write a money amount in words in the given language.
+Greet	Greet	Asks the server to greet a person by name.
+ListLanguages	List languages	Lists the languages the server can write amounts in.
+
+> App.Client.Cli ListLanguages
+[
+  {
+    "Code": "en",
+    "DisplayName": "English"
+  },
+  {
+    "Code": "de",
+    "DisplayName": "German"
+  }
+]
+
+> App.Client.Cli ConvertAmount --Amount 1234.56 --LanguageCode en
+one thousand two hundred thirty-four dollars and fifty-six cents
+
+> App.Client.Cli ConvertAmount --Amount 1234,56 --LanguageCode de
+eintausendzweihundertvierunddreißig Euro und sechsundfünfzig Cent
+
+> App.Client.Cli Greet --Name Daniel
+Hello, Daniel!
+
+> App.Client.Cli Greet --Name Daniel --server http://localhost:8080
+Hello, Daniel!
+
+> App.Client.Cli Greet --help
+Greet: Asks the server to greet a person by name.
+  --Name (required) The name of the person to greet.
+```
+
+- Amounts accept a comma or a dot as decimal separator, with at most two decimals and no thousands separator.
+- `--server <url>` beats the `APP_SERVER_URL` environment variable, which beats `https://localhost:7100`.
+- `list` and `--help` do not contact the server.
+- Output goes to stdout, errors to stderr. In a legacy Windows console, run `chcp 65001` first or `ß` prints garbled.
+
+Exit codes: `0` ok, `1` the server or the intent failed, `2` usage error.
+
+```text
+> App.Client.Cli ConvertAmount --Amount 1.234,56 --LanguageCode en
+Amount must be a number from 0 to 999999999.99 with at most two decimals.
+(exit 1)
+
+> App.Client.Cli ConvertAmount --Amount 5 --LanguageCode xx
+Unknown language 'xx'.
+(exit 1)
+
+> App.Client.Cli Greet --server http://localhost:9999 --Name Daniel
+Error connecting to subchannel.
+(exit 1, no server there)
+
+> App.Client.Cli Greet
+Missing required parameter '--Name' for Greet.
+(exit 2)
+```
+
 ## Human checkpoints
 - Approve the spec before implementation.
 - Review the pull request before merge.

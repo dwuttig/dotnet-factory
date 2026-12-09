@@ -52,4 +52,4 @@ How the factory learns from its mistakes. Append-only.
 - What went wrong: AC8 says the app stays usable after a failed server call. The plan listed "restart the client if the language load fails" as a risk, and the code followed it, so "Convert" stayed disabled.
 - Proposed rule: "A plan risk that makes an acceptance criterion hold only partly is a question for the human before implementing, not a note."
 - Target: `.factory/roles/planner.md`
-- Status: proposed
+- Status: applied (approved by the human, "1. approved", project thread, 2026-12-09 19:58 UTC)

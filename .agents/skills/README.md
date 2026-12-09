@@ -18,3 +18,14 @@ Switch one off for a session with "stop caveman", "stop ponytail" or "normal mod
 - The repository's hard rules in `AGENTS.md` and `.factory/` win over a skill where they differ.
 - To update: copy the new `SKILL.md` from upstream, update the commit in this table, and check the
   upstream license and NOTICE again.
+
+## Repo skills
+
+Written for this repository. Each one points at the `.factory/` file that is the source of truth and does not copy it.
+They are not always-on: load one when its step comes up.
+
+| Skill | Source of truth |
+|---|---|
+| `add-intent` | `.factory/playbooks/add-grpc-feature.md` (steps 5 to 8) |
+| `write-spec` | `.factory/roles/planner.md`, `.factory/templates/spec.md` |
+| `review` | `.factory/roles/reviewer.md` |

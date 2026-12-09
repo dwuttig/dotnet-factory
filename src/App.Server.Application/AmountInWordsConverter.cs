@@ -10,7 +10,7 @@ public sealed partial class AmountInWordsConverter
     /// <exception cref="ArgumentException">The amount or the language code is invalid.</exception>
     public string Convert(string amount, string languageCode)
     {
-        var match = AmountPattern().Match(amount ?? string.Empty);
+        var match = AmountPattern().Match((amount ?? string.Empty).Trim());
         if (!match.Success)
         {
             throw new ArgumentException(

@@ -22,7 +22,7 @@ WPF view -> view model -> intent dispatcher -> intent handler -> gateway ==gRPC=
 - Zero cents are left out: `1,00` becomes `one dollar`. A zero main unit stays: `0,20` becomes
   `zero dollars and twenty cents`; `0,00` becomes `zero dollars`.
 - Valid input: digits, optionally a `,` or `.` decimal separator and one or two decimal digits.
-  No sign, no thousands separators. Range 0 to 999 999 999,99.
+  No sign, no thousands separators. Range 0 to 999 999 999,99. Surrounding white space is trimmed.
 - The server parses and validates the text (trust boundary). Invalid input or an unknown language
   answers `InvalidArgument`; the client shows the message and stays usable.
 - Conversion runs when the user selects "Convert", not on every keystroke.
@@ -80,3 +80,4 @@ New service in `src/App.Contracts/Protos` (additive, nothing existing changes):
   5. Maximum 999 999 999,99.
   6. `,` and `.` accepted in both languages, 0 to 2 decimals, no thousands separators; the server validates.
   7. The language list comes from the server through `ListLanguages`.
+- 2026-12-09: Daniel decided to trim white space around the amount ("trim inputs", project thread, 19:57 UTC).

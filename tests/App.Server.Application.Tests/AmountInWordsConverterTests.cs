@@ -8,6 +8,8 @@ public class AmountInWordsConverterTests
 
     [TestCase("1,20", "one dollar and twenty cents")]
     [TestCase("1.20", "one dollar and twenty cents")]
+    [TestCase(" 1,20 ", "one dollar and twenty cents")]
+    [TestCase("1,20\n", "one dollar and twenty cents")]
     [TestCase("0,01", "zero dollars and one cent")]
     [TestCase("0,00", "zero dollars")]
     [TestCase("0,2", "zero dollars and twenty cents")]
@@ -53,7 +55,7 @@ public class AmountInWordsConverterTests
     [TestCase(",5")]
     [TestCase("abc")]
     [TestCase("١")]
-    [TestCase("1\n")]
+    [TestCase("1 ,20")]
     [TestCase(" ")]
     [TestCase("")]
     public void Convert_InvalidAmount_Throws(string amount) =>

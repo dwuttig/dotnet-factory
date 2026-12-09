@@ -10,6 +10,6 @@ Source of truth: `.factory/playbooks/add-grpc-feature.md`, steps 5 to 8. Follow 
 1. Needs a new server call? Run the whole playbook, not just these steps.
 2. Copy the shape of the reference slice: `src/App.Client.Intents/Greeting/` (`GreetIntent`, `GreetIntentHandler`).
 3. Intent: record, `[Intent]` on the type, `[IntentParameter]` on each property. Handler derives from `IntentHandler<TIntent, TResult>`.
-4. Register the handler and add it to `IntentHandlers` in `src/App.Client.Wpf/App.xaml.cs`. The CLI composition root needs the same entry.
+4. Register the handler and add it to `IntentHandlers` in `src/App.Client.Wpf/App.xaml.cs`. Add it to `src/App.Client.Cli/Program.cs` too.
 5. Tests: handler with a fake gateway in `tests/App.Client.Intents.Tests`. Rules: `docs/guidelines/testing.md`.
 6. Run `dotnet test tests/App.Client.Intents.Tests`, then the full gate `pwsh build/verify.ps1`.

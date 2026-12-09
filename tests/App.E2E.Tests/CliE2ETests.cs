@@ -43,7 +43,7 @@ public class CliE2ETests
         {
             Assert.That(result.ExitCode, Is.EqualTo(1));
             Assert.That(result.Output, Is.Empty);
-            Assert.That(result.Error, Is.Not.Empty);
+            Assert.That(result.Error, Is.EqualTo("Amount must be a number from 0 to 999999999.99 with at most two decimals."));
         });
     }
 
@@ -55,7 +55,7 @@ public class CliE2ETests
         Assert.Multiple(() =>
         {
             Assert.That(result.ExitCode, Is.EqualTo(0), result.Error);
-            Assert.That(result.Output, Does.Contain("Daniel"));
+            Assert.That(result.Output, Is.EqualTo("Hello, Daniel!"));
         });
     }
 

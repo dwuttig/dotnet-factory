@@ -72,7 +72,8 @@ public class CliRunnerTests
             Assert.That(exit, Is.EqualTo(0));
             Assert.That(output, Does.Contain("Asks the server to write a money amount"));
             Assert.That(output, Does.Contain("--Amount (required)"));
-            Assert.That(output, Does.Contain("--LanguageCode (required)"));
+            Assert.That(output, Does.Contain("--LanguageCode (required) The code of a language"));
+            Assert.That(output, Does.Contain("--Amount (required) A non-negative amount"));
         });
     }
 

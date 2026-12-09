@@ -1,15 +1,15 @@
 # Plan 0004
 ## Tasks
-- [ ] 1. Project `App.Client.Cli` (exe, refs Contracts + Intents, assembly name `App.Client.Cli`) and `CliRunner`: parse args, build commands from `IntentCatalog`, `list`, `--help`, run via dispatcher, output and exit codes. Takes a factory `serverUrl -> (dispatcher, catalog)` so tests inject a fake gateway (src/App.Client.Cli)
-- [ ] 2. `Program.cs` composition root: gRPC channel, both gateways, all three handlers, `--server` / `APP_SERVER_URL` / default (src/App.Client.Cli)
-- [ ] 3. Unit tests `tests/App.Client.Cli.Tests` (fake gateways) for AC1 to AC7; add both projects to `App.slnx`
-- [ ] 4. Architecture: `App.Client.Cli` allow-list case plus no-WPF/Prism/Core test; arch test project references Cli (tests/App.Architecture.Tests)
-- [ ] 5. `src/App.Server/Dockerfile` (sdk 10.0 build, aspnet 10.0 run, `ASPNETCORE_URLS=http://+:8080`) and root `.dockerignore`
-- [ ] 6. `Testcontainers` in `Directory.Packages.props` (latest stable); `tests/App.E2E.Tests` (NUnit, category `E2E`, refs Cli project only to get its build output): fixture builds the image and starts the container once; helper runs `dotnet App.Client.Cli.dll` and captures stdout, stderr, exit code
-- [ ] 7. E2E tests AC9 to AC13
-- [ ] 8. `Taskfile.yaml` with task `e2e` (`dotnet test tests/App.E2E.Tests --filter Category=E2E`); `build/verify.ps1` test step skips `Category=E2E`
-- [ ] 9. Docs: ADR 0003, `AGENTS.md` (Map, Commands), `docs/architecture.md` + `README.md` diagrams, `docs/guidelines/testing.md`
-- [ ] 10. Run `pwsh build/verify.ps1` and `task e2e`; report both results
+- [x] 1. Project `App.Client.Cli` (exe, refs Contracts + Intents, assembly name `App.Client.Cli`) and `CliRunner`: parse args, build commands from `IntentCatalog`, `list`, `--help`, run via dispatcher, output and exit codes. Takes a factory `serverUrl -> (dispatcher, catalog)` so tests inject a fake gateway (src/App.Client.Cli)
+- [x] 2. `Program.cs` composition root: gRPC channel, both gateways, all three handlers, `--server` / `APP_SERVER_URL` / default (src/App.Client.Cli)
+- [x] 3. Unit tests `tests/App.Client.Cli.Tests` (fake gateways) for AC1 to AC7; add both projects to `App.slnx`
+- [x] 4. Architecture: `App.Client.Cli` allow-list case plus no-WPF/Prism/Core test; arch test project references Cli (tests/App.Architecture.Tests)
+- [x] 5. `src/App.Server/Dockerfile` (sdk 10.0 build, aspnet 10.0 run, `ASPNETCORE_URLS=http://+:8080`) and root `.dockerignore`
+- [x] 6. `Testcontainers` in `Directory.Packages.props` (latest stable); `tests/App.E2E.Tests` (NUnit, category `E2E`, refs Cli project only to get its build output): fixture builds the image and starts the container once; helper runs `dotnet App.Client.Cli.dll` and captures stdout, stderr, exit code
+- [x] 7. E2E tests AC9 to AC13
+- [x] 8. `Taskfile.yaml` with task `e2e` (`dotnet test tests/App.E2E.Tests --filter Category=E2E`); `build/verify.ps1` test step skips `Category=E2E`
+- [x] 9. Docs: ADR 0003, `AGENTS.md` (Map, Commands), `docs/architecture.md` + `README.md` diagrams, `docs/guidelines/testing.md`
+- [x] 10. Run `pwsh build/verify.ps1` and `task e2e`; report both results
 
 ## Test mapping
 | Criterion | Test |

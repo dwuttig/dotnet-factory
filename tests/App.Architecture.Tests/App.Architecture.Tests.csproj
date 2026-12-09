@@ -4,6 +4,7 @@
     <ProjectReference Include="..\..\src\App.Server.Application\App.Server.Application.csproj" />
     <ProjectReference Include="..\..\src\App.Server\App.Server.csproj" />
     <ProjectReference Include="..\..\src\App.Client.Intents\App.Client.Intents.csproj" />
+    <ProjectReference Include="..\..\src\App.Client.Cli\App.Client.Cli.csproj" />
     <ProjectReference Include="..\..\src\App.Client.Core\App.Client.Core.csproj" />
   </ItemGroup>
 </Project>

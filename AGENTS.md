@@ -21,6 +21,8 @@ The hard rules below and `.factory/` win where they differ. Sources and licenses
 | Fast inner loop | `dotnet test tests/<Project>` |
 | Run server | `dotnet run --project src/App.Server` |
 | Run client (Windows) | `dotnet run --project src/App.Client.Wpf` |
+| Run CLI | `dotnet run --project src/App.Client.Cli -- list` |
+| End-to-end tests (needs Docker, not in the gate) | `task e2e` |
 
 ## Map
 | Path | Content | May reference |
@@ -30,6 +32,7 @@ The hard rules below and `.factory/` win where they differ. Sources and licenses
 | `src/App.Server` | host and gRPC adapters | Contracts, Server.Application |
 | `src/App.Client.Intents` | intents, handlers, dispatcher, catalog, gateways (no WPF) | Contracts |
 | `src/App.Client.Core` | view models (no WPF) | Client.Intents |
+| `src/App.Client.Cli` | command line over the intents (no WPF), composition root | Contracts, Client.Intents |
 | `src/App.Client.Wpf` | views and composition root | Contracts, Client.Intents, Client.Core |
 
 ## Read when relevant

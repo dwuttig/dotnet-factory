@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/App.Client.Cli/App.Client.Cli.csproj" />
     <Project Path="src/App.Client.Core/App.Client.Core.csproj" />
     <Project Path="src/App.Client.Intents/App.Client.Intents.csproj" />
     <Project Path="src/App.Client.Wpf/App.Client.Wpf.csproj" />
@@ -9,8 +10,10 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/App.Architecture.Tests/App.Architecture.Tests.csproj" />
+    <Project Path="tests/App.Client.Cli.Tests/App.Client.Cli.Tests.csproj" />
     <Project Path="tests/App.Client.Core.Tests/App.Client.Core.Tests.csproj" />
     <Project Path="tests/App.Client.Intents.Tests/App.Client.Intents.Tests.csproj" />
+    <Project Path="tests/App.E2E.Tests/App.E2E.Tests.csproj" />
     <Project Path="tests/App.Server.Application.Tests/App.Server.Application.Tests.csproj" />
     <Project Path="tests/App.Server.IntegrationTests/App.Server.IntegrationTests.csproj" />
   </Folder>

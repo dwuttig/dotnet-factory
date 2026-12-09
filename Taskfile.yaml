@@ -1,0 +1,7 @@
+version: '3'
+
+tasks:
+  e2e:
+    desc: End-to-end tests. Builds the server image and runs it in Docker (Docker must be running).
+    cmds:
+      - dotnet test tests/App.E2E.Tests --filter "TestCategory=E2E"

@@ -14,9 +14,10 @@ runs the real client against the real server process.
   container and runs the CLI as a child process. Black-box: no `src/` code is used.
 - E2E tests are not part of `build/verify.ps1` (the test step skips category `E2E`, the project is still built
   and format-checked). They run with `task e2e` from `Taskfile.yaml`; Docker is required.
+- The Linux job builds only what the e2e project references (not WPF) and installs `task` from npm (`@go-task/cli`).
 - Argument parsing is hand-written; no package besides `Testcontainers`.
 
 ## Consequences
 - The gate stays fast and Docker-free; e2e coverage depends on someone running `task e2e`.
-- CI (`windows-latest`) has no Linux containers, so it does not run e2e tests.
+- The `windows-latest` CI job has no Linux containers, so a second job on `ubuntu-latest` runs `task e2e`.
 - A new intent with a handler becomes a CLI command once its handler is listed in the CLI composition root.

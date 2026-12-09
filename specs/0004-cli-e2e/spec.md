@@ -34,12 +34,12 @@ CLI process -> intent dispatcher -> intent handler -> gateway ==gRPC (h2c)==> se
   repo root), which needs Docker. `task` 3.55.0 is installed on this PC.
   The gate still builds and format-checks the e2e project, so it cannot rot.
 - Docker on this PC (checked 2026-12-09): Docker 29.9.3, Linux containers, daemon answers.
-  The CI agent in `azure-pipelines.yml` is `windows-latest`, which has no Linux containers, so CI
-  does not run the e2e tests.
+  The existing CI job is `windows-latest`, which has no Linux containers, so it does not run the e2e tests.
+  A second job on `ubuntu-latest` (Docker is preinstalled) runs `task e2e` (see Decisions 7).
 
 ## Out of scope
 - Non-string parameter types, shell completion, interactive mode, colours.
-- Running e2e tests in CI (needs a Linux agent), pushing the image to a registry.
+- Pushing the image to a registry. Making the WPF project build on Linux (the Linux CI job builds only what `tests/App.E2E.Tests` needs).
 - Starting the WPF client in tests.
 - New intents or server behaviour.
 
@@ -95,5 +95,7 @@ Stated by the human in the project thread, 2026-12-09 20:18 UTC (answers "1, 2 y
 4. `src/App.Server/Dockerfile` plus root `.dockerignore`.
 5. Exact intent names and property names (`ConvertAmount --LanguageCode en`), not kebab-case.
 6. Strings plain, everything else JSON.
+
+7. CI: add a Linux job to `azure-pipelines.yml` that runs the e2e tests. Stated by the human, project thread, 2026-12-09 20:32 UTC ("2. add linux"; I read it as item 2 of my Linux answer). The WPF project stays Windows-only; the Windows job and the gate are unchanged.
 
 Spec approved by the human in the project thread, 2026-12-09 20:19 UTC ("approved").

@@ -2,17 +2,30 @@ trigger:
   branches:
     include: [main]
 
-pool:
-  vmImage: windows-latest   # WPF requires Windows
+jobs:
+  - job: gate
+    pool:
+      vmImage: windows-latest   # WPF requires Windows
+    steps:
+      - task: UseDotNet@2
+        inputs:
+          useGlobalJson: true
+      - pwsh: ./build/verify.ps1
+        displayName: Quality gate
+      - task: PublishTestResults@2
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: VSTest
+          testResultsFiles: '**/*.trx'
 
-steps:
-  - task: UseDotNet@2
-    inputs:
-      useGlobalJson: true
-  - pwsh: ./build/verify.ps1
-    displayName: Quality gate
-  - task: PublishTestResults@2
-    condition: succeededOrFailed()
-    inputs:
-      testResultsFormat: VSTest
-      testResultsFiles: '**/*.trx'
+  - job: e2e
+    pool:
+      vmImage: ubuntu-latest   # Linux containers; Docker is preinstalled
+    steps:
+      - task: UseDotNet@2
+        inputs:
+          useGlobalJson: true
+      - script: npm install --global @go-task/cli
+        displayName: Install task
+      - script: task e2e
+        displayName: End-to-end tests

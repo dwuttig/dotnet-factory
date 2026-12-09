@@ -10,7 +10,8 @@ State lives in files under `specs/NNNN-short-name/`, so any agent or session can
 | 4 Verify | implementer | gate output | `pwsh build/verify.ps1` exits 0 |
 | 5 Review | `roles/reviewer.md` | `review.md` | No blocking findings |
 | 6 Fix | implementer | commits | Back to step 4 |
-| 7 Hand over | implementer | summary of the branch | **Human approves**, then the branch is merged into `main` |
+| 7 Learn | implementer | entries in `lessons.md` | Each blocking finding and repeated gate failure has an entry or is caught by a new check |
+| 8 Hand over | implementer | summary of the branch and proposed lessons | **Human approves** the branch and each lesson not approved by the reviewer; approved rules applied, gate green, then the branch is merged into `main` |
 
 - Branch: `feature/NNNN-short-name`. No pull requests: merge into `main` only after the human approves.
 - Run the review in a fresh session or subagent, so the author does not grade its own work.

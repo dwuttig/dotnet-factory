@@ -8,4 +8,6 @@ Check in this order:
 4. No weakened tests, suppressed warnings or gate changes.
 
 Write `review.md` with findings marked **blocking** or **optional**, each with file, line and failure scenario.
+For each blocking finding, name the rule or check that would have caught it earlier.
+Approve or reject `proposed` lessons that only add a check (see `../lessons.md`). Leave all others to the human.
 Do not change code.

@@ -59,7 +59,7 @@ public class MainViewModelTests
     }
 
     [Test]
-    public async Task LoadLanguagesAsync_Failure_ShowsErrorAndCannotConvert()
+    public async Task LoadLanguagesAsync_Failure_ShowsErrorAndStaysUsable()
     {
         var viewModel = new MainViewModel(AmountDispatcher((_, _) => string.Empty, languagesFail: true));
 
@@ -68,7 +68,21 @@ public class MainViewModelTests
         Assert.Multiple(() =>
         {
             Assert.That(viewModel.AmountInWords, Is.EqualTo("Error: offline"));
-            Assert.That(viewModel.ConvertCommand.CanExecute(), Is.False);
+            Assert.That(viewModel.ConvertCommand.CanExecute(), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task ConvertAsync_LanguagesNotLoaded_LoadsThemAndConverts()
+    {
+        var viewModel = new MainViewModel(AmountDispatcher((amount, language) => $"{amount} in {language}")) { Amount = "1" };
+
+        await viewModel.ConvertAsync();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(viewModel.SelectedLanguage, Is.EqualTo(Languages[0]));
+            Assert.That(viewModel.AmountInWords, Is.EqualTo("1 in en"));
         });
     }
 

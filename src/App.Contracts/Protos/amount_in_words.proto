@@ -6,7 +6,7 @@ package app.v1;
 
 service AmountInWords {
   rpc ListLanguages (ListLanguagesRequest) returns (ListLanguagesReply);
-  rpc Convert (ConvertAmountRequest) returns (ConvertAmountReply);
+  rpc ConvertAmount (ConvertAmountRequest) returns (ConvertAmountReply);
 }
 
 message ListLanguagesRequest {

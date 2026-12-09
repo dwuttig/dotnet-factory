@@ -39,27 +39,27 @@ public class AmountInWordsServiceTests
     }
 
     [Test]
-    public async Task Convert_GermanAmount_ReturnsWords()
+    public async Task ConvertAmount_GermanAmount_ReturnsWords()
     {
-        var reply = await _client.ConvertAsync(new ConvertAmountRequest { Amount = "1,20", LanguageCode = "de" });
+        var reply = await _client.ConvertAmountAsync(new ConvertAmountRequest { Amount = "1,20", LanguageCode = "de" });
 
         Assert.That(reply.Text, Is.EqualTo("ein Euro und zwanzig Cent"));
     }
 
     [Test]
-    public void Convert_InvalidAmount_ReturnsInvalidArgument()
+    public void ConvertAmount_InvalidAmount_ReturnsInvalidArgument()
     {
         var exception = Assert.ThrowsAsync<RpcException>(async () =>
-            await _client.ConvertAsync(new ConvertAmountRequest { Amount = "1000000000", LanguageCode = "en" }));
+            await _client.ConvertAmountAsync(new ConvertAmountRequest { Amount = "1000000000", LanguageCode = "en" }));
 
         Assert.That(exception!.StatusCode, Is.EqualTo(StatusCode.InvalidArgument));
     }
 
     [Test]
-    public void Convert_UnknownLanguage_ReturnsInvalidArgument()
+    public void ConvertAmount_UnknownLanguage_ReturnsInvalidArgument()
     {
         var exception = Assert.ThrowsAsync<RpcException>(async () =>
-            await _client.ConvertAsync(new ConvertAmountRequest { Amount = "1", LanguageCode = "fr" }));
+            await _client.ConvertAmountAsync(new ConvertAmountRequest { Amount = "1", LanguageCode = "fr" }));
 
         Assert.That(exception!.StatusCode, Is.EqualTo(StatusCode.InvalidArgument));
     }

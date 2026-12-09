@@ -54,6 +54,6 @@ public class AmountIntentTests
         var exception = Assert.ThrowsAsync<IntentFailedException>(
             async () => await _dispatcher.PerformAsync(new ConvertAmountIntent("abc", "en")));
 
-        Assert.That(exception!.Message, Does.StartWith("Amount must be"));
+        Assert.That(exception!.Message, Is.EqualTo("Amount must be a number from 0 to 999999999.99 with at most two decimals."));
     }
 }

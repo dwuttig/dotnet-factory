@@ -26,7 +26,7 @@ public sealed class GrpcAmountInWordsGateway(AmountInWords.AmountInWordsClient c
     {
         try
         {
-            var reply = await client.ConvertAsync(
+            var reply = await client.ConvertAmountAsync(
                 new ConvertAmountRequest { Amount = amount, LanguageCode = languageCode },
                 deadline: DateTime.UtcNow.AddSeconds(10),
                 cancellationToken: cancellationToken);

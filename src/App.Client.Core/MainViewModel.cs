@@ -21,7 +21,7 @@ public sealed class MainViewModel : BindableBase
     {
         _intents = intents;
         GreetCommand = new DelegateCommand(async () => await GreetAsync(), () => !IsBusy);
-        ConvertCommand = new DelegateCommand(async () => await ConvertAsync(), () => !IsBusy && SelectedLanguage is not null);
+        ConvertCommand = new DelegateCommand(async () => await ConvertAsync(), () => !IsBusy);
     }
 
     public DelegateCommand GreetCommand { get; }
@@ -45,10 +45,7 @@ public sealed class MainViewModel : BindableBase
         get => _selectedLanguage;
         set
         {
-            if (SetProperty(ref _selectedLanguage, value))
-            {
-                ConvertCommand.RaiseCanExecuteChanged();
-            }
+            SetProperty(ref _selectedLanguage, value);
         }
     }
 
@@ -120,9 +117,14 @@ public sealed class MainViewModel : BindableBase
 
     public async Task ConvertAsync()
     {
+        // The language list may have failed to load at start; retry so the app stays usable.
         if (SelectedLanguage is null)
         {
-            return;
+            await LoadLanguagesAsync();
+            if (SelectedLanguage is null)
+            {
+                return;
+            }
         }
 
         IsBusy = true;

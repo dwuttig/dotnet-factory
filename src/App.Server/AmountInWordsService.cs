@@ -14,7 +14,7 @@ public sealed class AmountInWordsService(AmountInWordsConverter converter) : Amo
         return Task.FromResult(reply);
     }
 
-    public override Task<ConvertAmountReply> Convert(ConvertAmountRequest request, ServerCallContext context)
+    public override Task<ConvertAmountReply> ConvertAmount(ConvertAmountRequest request, ServerCallContext context)
     {
         try
         {

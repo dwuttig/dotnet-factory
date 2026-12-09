@@ -14,7 +14,7 @@ public sealed partial class AmountInWordsConverter
         if (!match.Success)
         {
             throw new ArgumentException(
-                "Amount must be a number from 0 to 999999999.99 with at most two decimals.", nameof(amount));
+                "Amount must be a number from 0 to 999999999.99 with at most two decimals.");
         }
 
         var units = int.Parse(match.Groups["units"].Value, System.Globalization.CultureInfo.InvariantCulture);
@@ -26,7 +26,7 @@ public sealed partial class AmountInWordsConverter
         {
             "en" => English(units, cents),
             "de" => German(units, cents),
-            _ => throw new ArgumentException($"Unknown language '{languageCode}'.", nameof(languageCode)),
+            _ => throw new ArgumentException($"Unknown language '{languageCode}'."),
         };
     }
 
@@ -121,7 +121,9 @@ public sealed partial class AmountInWordsConverter
         var parts = new List<string>();
         if (millions > 0)
         {
-            parts.Add(millions == 1 ? "eine Million" : $"{GermanBelowThousand(millions, final: false)} Millionen");
+            // Million is feminine: "eine Million", "einhunderteine Millionen".
+            var count = GermanBelowThousand(millions, final: false);
+            parts.Add(millions == 1 ? "eine Million" : $"{(count.EndsWith("ein", StringComparison.Ordinal) ? count + "e" : count)} Millionen");
         }
 
         var below = (thousands > 0 ? GermanBelowThousand(thousands, final: false) + "tausend" : string.Empty)

@@ -1,5 +1,5 @@
 # 0004 CLI and end-to-end tests
-Status: draft
+Status: approved
 
 ## Goal
 A command-line client drives the app through the intent layer. End-to-end tests run the real CLI
@@ -96,4 +96,4 @@ Stated by the human in the project thread, 2026-12-09 20:18 UTC (answers "1, 2 y
 5. Exact intent names and property names (`ConvertAmount --LanguageCode en`), not kebab-case.
 6. Strings plain, everything else JSON.
 
-Spec approval itself: not yet stated by the human.
+Spec approved by the human in the project thread, 2026-12-09 20:19 UTC ("approved").

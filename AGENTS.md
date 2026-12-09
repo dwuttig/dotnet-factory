@@ -6,6 +6,14 @@ This file is the entry point for every coding agent. Keep it short; details live
 ## For every feature request
 Follow `.factory/workflow.md`: spec -> plan -> implement -> verify -> review -> fix.
 
+## Always-on skills
+At the start of every session, read and apply these skills for the whole session:
+- `.agents/skills/caveman/SKILL.md`: terse chat replies, every technical fact kept.
+- `.agents/skills/ponytail/SKILL.md`: smallest complete change, no unrequested code.
+
+They stay on until the human says to stop one ("stop caveman", "stop ponytail", "normal mode").
+The hard rules below and `.factory/` win where they differ. Sources and licenses: `.agents/skills/README.md`.
+
 ## Commands
 | Purpose | Command |
 |---|---|

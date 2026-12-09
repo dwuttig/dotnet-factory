@@ -1,0 +1,10 @@
+Caveman
+Copyright 2026 Julius Brussee
+
+Before Caveman 3.0.0, the parts of this repository outside the Engine-linked
+runtime were licensed under the MIT License. Contributions made to those parts
+before 3.0.0 were received under the MIT License and remain available under it.
+Its copyright and permission notice is retained in LICENSE-MIT.
+
+(Excerpt of the upstream NOTICE, limited to the parts that pertain to SKILL.md.
+The remaining upstream notices cover runtime components not copied here.)

@@ -1,5 +1,5 @@
 # 0003 Amount in words
-Status: draft
+Status: approved
 
 ## Goal
 The user enters a non-negative money amount with up to two decimal places and picks a language.
@@ -11,7 +11,7 @@ Flow (as in spec 0002):
 WPF view -> view model -> intent dispatcher -> intent handler -> gateway ==gRPC==> server
 ```
 
-## Behaviour (proposed; see open questions)
+## Behaviour
 - Languages: English and German. The server owns the list and the client shows it in a selector.
 - Currency follows the language: English uses dollar/cent, German uses Euro/Cent.
 - Output is lower case, except German nouns (`Euro`, `Cent`).
@@ -72,3 +72,11 @@ New service in `src/App.Contracts/Protos` (additive, nothing existing changes):
    can convert). b) Hard-coded in the client (one RPC less, can drift).
 
 ## Decisions
+- 2026-12-09: Daniel approved the spec with all recommended answers:
+  1. Currency follows the language: English dollar/cent, German Euro/Cent.
+  2. `one dollar and twenty cents`; hyphens only inside 21 to 99.
+  3. Zero cents are dropped, a zero main unit is kept.
+  4. `0,00` is allowed.
+  5. Maximum 999 999 999,99.
+  6. `,` and `.` accepted in both languages, 0 to 2 decimals, no thousands separators; the server validates.
+  7. The language list comes from the server through `ListLanguages`.

@@ -6,6 +6,7 @@ WPF view -> view model -> IIntentDispatcher -> intent handler -> IGreetingGatewa
                                           Contracts (.proto) shared by both sides
 ```
 
+- Slices: greeting (spec 0001) and amount in words (spec 0003: `AmountInWordsService` -> `AmountInWordsConverter`).
 - Client and server share only `App.Contracts`.
 - Business logic knows nothing about gRPC; view models know nothing about WPF.
 - View models perform user actions only through intents (ADR 0002). An intent is a typed, self-describing

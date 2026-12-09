@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option csharp_namespace = "App.Contracts";
+
+package app.v1;
+
+service AmountInWords {
+  rpc ListLanguages (ListLanguagesRequest) returns (ListLanguagesReply);
+  rpc Convert (ConvertAmountRequest) returns (ConvertAmountReply);
+}
+
+message ListLanguagesRequest {
+}
+
+message ListLanguagesReply {
+  repeated Language languages = 1;
+}
+
+message Language {
+  string code = 1;
+  string display_name = 2;
+}
+
+message ConvertAmountRequest {
+  // Non-negative, '.' or ',' as decimal separator, at most two decimals, at most 999999999.99.
+  string amount = 1;
+  string language_code = 2;
+}
+
+message ConvertAmountReply {
+  string text = 1;
+}

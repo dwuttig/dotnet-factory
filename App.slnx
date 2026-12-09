@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/App.Client.Core/App.Client.Core.csproj" />
+    <Project Path="src/App.Client.Wpf/App.Client.Wpf.csproj" />
+    <Project Path="src/App.Contracts/App.Contracts.csproj" />
+    <Project Path="src/App.Server.Application/App.Server.Application.csproj" />
+    <Project Path="src/App.Server/App.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/App.Architecture.Tests/App.Architecture.Tests.csproj" />
+    <Project Path="tests/App.Client.Core.Tests/App.Client.Core.Tests.csproj" />
+    <Project Path="tests/App.Server.Application.Tests/App.Server.Application.Tests.csproj" />
+    <Project Path="tests/App.Server.IntegrationTests/App.Server.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

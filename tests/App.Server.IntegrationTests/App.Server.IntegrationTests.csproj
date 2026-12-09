@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <ProjectReference Include="..\..\src\App.Server\App.Server.csproj" />
+    <ProjectReference Include="..\..\src\App.Contracts\App.Contracts.csproj" />
+  </ItemGroup>
+</Project>

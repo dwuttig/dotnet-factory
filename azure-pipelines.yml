@@ -1,0 +1,18 @@
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: windows-latest   # WPF requires Windows
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      useGlobalJson: true
+  - pwsh: ./build/verify.ps1
+    displayName: Quality gate
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '**/*.trx'

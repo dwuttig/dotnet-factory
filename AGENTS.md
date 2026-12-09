@@ -1,0 +1,35 @@
+# Agent instructions
+
+.NET 10 client-server application: WPF client (Prism, Unity, MVVM) and ASP.NET Core gRPC server.
+This file is the entry point for every coding agent. Keep it short; details live in the linked files.
+
+## For every feature request
+Follow `.factory/workflow.md`: spec -> plan -> implement -> verify -> review -> fix.
+
+## Commands
+| Purpose | Command |
+|---|---|
+| Full gate (must pass before "done") | `pwsh build/verify.ps1` |
+| Fast inner loop | `dotnet test tests/<Project>` |
+| Run server | `dotnet run --project src/App.Server` |
+| Run client (Windows) | `dotnet run --project src/App.Client.Wpf` |
+
+## Map
+| Path | Content | May reference |
+|---|---|---|
+| `src/App.Contracts` | `.proto` files, the only client-server coupling | nothing |
+| `src/App.Server.Application` | business logic | nothing |
+| `src/App.Server` | host and gRPC adapters | Contracts, Server.Application |
+| `src/App.Client.Core` | view models, gateways (no WPF) | Contracts |
+| `src/App.Client.Wpf` | views and composition root | Contracts, Client.Core |
+
+## Read when relevant
+- `docs/architecture.md`
+- `docs/guidelines/` (csharp, grpc, wpf-mvvm, testing)
+- `.factory/playbooks/add-grpc-feature.md`
+
+## Hard rules
+- Ask instead of guessing: see `.factory/escalation.md`.
+- Never weaken, skip or delete a test, analyzer or the gate to make it pass.
+- Package versions only in `Directory.Packages.props`. A new package needs human approval.
+- Never commit secrets. Never push to `main`.

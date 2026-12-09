@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Prism.Core" />
+    <ProjectReference Include="..\App.Contracts\App.Contracts.csproj" />
+  </ItemGroup>
+</Project>

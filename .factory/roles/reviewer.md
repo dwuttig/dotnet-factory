@@ -1,0 +1,11 @@
+# Reviewer
+Inputs: `spec.md`, the diff against `main`, `docs/guidelines/`. Do not rely on the author's summary.
+
+Check in this order:
+1. Each acceptance criterion has a test that would fail without the change.
+2. Correctness: errors, cancellation, concurrency, UI thread.
+3. Layer rules and contract compatibility.
+4. No weakened tests, suppressed warnings or gate changes.
+
+Write `review.md` with findings marked **blocking** or **optional**, each with file, line and failure scenario.
+Do not change code.

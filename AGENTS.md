@@ -33,4 +33,4 @@ Follow `.factory/workflow.md`: spec -> plan -> implement -> verify -> review -> 
 - Ask instead of guessing: see `.factory/escalation.md`.
 - Never weaken, skip or delete a test, analyzer or the gate to make it pass.
 - Package versions only in `Directory.Packages.props`. A new package needs human approval.
-- Never commit secrets. Never push to `main`.
+- Never commit secrets. Merge or push to `main` only after the human approves.

@@ -13,12 +13,12 @@
 |---|---|
 | AC1 | `MainViewModelTests.GreetAsync_Always_DispatchesGreetIntentWithName`, `GreetAsync_Success_ShowsReply`, `GreetAsync_Failure_ShowsErrorAndStaysUsable` |
 | AC2 | `GreetIntentTests.PerformAsync_GreetIntent_ReturnsServerGreeting` (real server), `IntentDispatcherTests.PerformAsync_GreetIntent_ReturnsHandlerResult` |
-| AC3 | `IntentDispatcherTests.PerformAsync_NoHandler_ThrowsNamingIntentType` |
+| AC3 | `IntentDispatcherTests.PerformAsync_NoHandler_ThrowsNamingIntentTypeAndCallsNothing` |
 | AC4 | `IntentCatalogTests.Intents_GreetRegistered_DescribesGreetAndItsNameParameter` |
 | AC5 | `IntentDispatcherTests.PerformAsync_GatewayFails_ThrowsIntentFailedWithGatewayMessage`, `GreetIntentTests.PerformAsync_BlankName_ThrowsIntentFailedWithServerMessage` |
-| AC6 | `LayeringTests.Assembly_ReferencesOnlyAllowedLayers` (App.Client.Intents, App.Client.Core cases) |
-| AC7 | `IntentMetadataTests.For_EveryIntentInApp_HasCompleteMetadata`, `For_IntentWithoutMetadata_ThrowsNamingTheGaps` |
+| AC6 | `LayeringTests.Assembly_ReferencesOnlyAllowedLayers` (App.Client.Intents, App.Client.Core cases), `IntentLayerTests.ClientCore_UsesNoGatewayType` |
+| AC7 | `IntentMetadataTests.For_EveryIntentInApp_HasCompleteMetadata`, `For_IntentWithoutMetadata_ThrowsNamingTheGaps`; also `IntentHandlerCoverageTests.EveryIntent_HasExactlyOneHandler` |
 
 ## Risks
-- Handlers are listed by hand in `App.xaml.cs`; a missing entry shows up as the AC3 error at runtime, not at build time.
+- Handlers are listed by hand in `App.xaml.cs`. A test ensures every intent has a handler class, but not that it is listed; a missing entry shows up as the AC3 error at runtime.
 - The WPF composition root has no automated test (Windows-only project).

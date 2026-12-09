@@ -16,14 +16,19 @@ public class IntentDispatcherTests
     }
 
     [Test]
-    public void PerformAsync_NoHandler_ThrowsNamingIntentType()
+    public void PerformAsync_NoHandler_ThrowsNamingIntentTypeAndCallsNothing()
     {
-        var dispatcher = new IntentDispatcher([]);
+        var other = new RecordingHandler();
+        var dispatcher = new IntentDispatcher([other]);
 
         var exception = Assert.ThrowsAsync<InvalidOperationException>(
             async () => await dispatcher.PerformAsync(new GreetIntent("Ada")));
 
-        Assert.That(exception!.Message, Does.Contain(typeof(GreetIntent).FullName));
+        Assert.Multiple(() =>
+        {
+            Assert.That(exception!.Message, Does.Contain(typeof(GreetIntent).FullName));
+            Assert.That(other.Calls, Is.Zero);
+        });
     }
 
     [Test]
@@ -50,5 +55,18 @@ public class IntentDispatcherTests
         Assert.That(
             () => new IntentDispatcher([new GreetIntentHandler(gateway), new GreetIntentHandler(gateway)]),
             Throws.ArgumentException);
+    }
+
+    private sealed record OtherIntent : IIntent<string>;
+
+    private sealed class RecordingHandler : IntentHandler<OtherIntent, string>
+    {
+        public int Calls { get; private set; }
+
+        public override Task<string> PerformAsync(OtherIntent intent, CancellationToken cancellationToken)
+        {
+            Calls++;
+            return Task.FromResult(string.Empty);
+        }
     }
 }

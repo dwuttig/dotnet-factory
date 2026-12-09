@@ -4,5 +4,6 @@
     <PackageReference Include="Grpc.Net.Client" />
     <ProjectReference Include="..\..\src\App.Server\App.Server.csproj" />
     <ProjectReference Include="..\..\src\App.Contracts\App.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\App.Client.Intents\App.Client.Intents.csproj" />
   </ItemGroup>
 </Project>

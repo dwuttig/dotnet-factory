@@ -1,3 +1,5 @@
+using App.Client.Intents;
+using App.Client.Intents.Greeting;
 using Prism.Commands;
 using Prism.Mvvm;
 
@@ -5,14 +7,14 @@ namespace App.Client.Core;
 
 public sealed class MainViewModel : BindableBase
 {
-    private readonly IGreetingGateway _gateway;
+    private readonly IIntentDispatcher _intents;
     private string _name = string.Empty;
     private string _result = string.Empty;
     private bool _isBusy;
 
-    public MainViewModel(IGreetingGateway gateway)
+    public MainViewModel(IIntentDispatcher intents)
     {
-        _gateway = gateway;
+        _intents = intents;
         GreetCommand = new DelegateCommand(async () => await GreetAsync(), () => !IsBusy);
     }
 
@@ -47,9 +49,9 @@ public sealed class MainViewModel : BindableBase
         IsBusy = true;
         try
         {
-            Result = await _gateway.GreetAsync(Name);
+            Result = await _intents.PerformAsync(new GreetIntent(Name));
         }
-        catch (GatewayException exception)
+        catch (IntentFailedException exception)
         {
             Result = $"Error: {exception.Message}";
         }

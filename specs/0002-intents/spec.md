@@ -1,5 +1,5 @@
 # 0002 Intents (layer between view models and services)
-Status: draft
+Status: approved
 
 ## Goal
 Add a client-side intent layer, modelled on Apple's App Intents: every user action the app can perform
@@ -67,4 +67,9 @@ None. `.proto` files are unchanged.
    tool)? If yes, it becomes spec 0003; it does not change this slice.
 
 ## Decisions
-- (pending human approval)
+- 2026-12-09: Daniel approved the spec by merging it, with the recommended answers:
+  1. New project `App.Client.Intents` (intents, handlers, dispatcher, catalog, gateways).
+  2. Metadata through `[Intent]` and `[IntentParameter]` attributes; non-nullable parameters are required.
+  3. Intents are client-only.
+  4. No external invoker yet.
+- Work happens on a branch and is merged into `main` after Daniel approves; no pull request.

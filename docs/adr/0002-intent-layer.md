@@ -1,5 +1,5 @@
 # ADR 0002: Intent layer between view models and gateways
-Status: proposed
+Status: accepted
 
 ## Context
 View models call gateways directly (`MainViewModel -> IGreetingGateway`). Actions are only reachable

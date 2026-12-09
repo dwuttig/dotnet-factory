@@ -7,7 +7,8 @@ public class LayeringTests
     [TestCase("App.Contracts", new string[0])]
     [TestCase("App.Server.Application", new string[0])]
     [TestCase("App.Server", new[] { "App.Contracts", "App.Server.Application" })]
-    [TestCase("App.Client.Core", new[] { "App.Contracts" })]
+    [TestCase("App.Client.Intents", new[] { "App.Contracts" })]
+    [TestCase("App.Client.Core", new[] { "App.Client.Intents" })]
     public void Assembly_ReferencesOnlyAllowedLayers(string assemblyName, string[] allowed)
     {
         var references = Assembly.Load(assemblyName)

@@ -1,7 +1,7 @@
 using App.Contracts;
 using Grpc.Core;
 
-namespace App.Client.Core;
+namespace App.Client.Intents.Gateways;
 
 public sealed class GrpcGreetingGateway(Greeter.GreeterClient client) : IGreetingGateway
 {

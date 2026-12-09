@@ -28,8 +28,9 @@ The hard rules below and `.factory/` win where they differ. Sources and licenses
 | `src/App.Contracts` | `.proto` files, the only client-server coupling | nothing |
 | `src/App.Server.Application` | business logic | nothing |
 | `src/App.Server` | host and gRPC adapters | Contracts, Server.Application |
-| `src/App.Client.Core` | view models, gateways (no WPF) | Contracts |
-| `src/App.Client.Wpf` | views and composition root | Contracts, Client.Core |
+| `src/App.Client.Intents` | intents, handlers, dispatcher, catalog, gateways (no WPF) | Contracts |
+| `src/App.Client.Core` | view models (no WPF) | Client.Intents |
+| `src/App.Client.Wpf` | views and composition root | Contracts, Client.Intents, Client.Core |
 
 ## Read when relevant
 - `docs/architecture.md`
@@ -40,4 +41,4 @@ The hard rules below and `.factory/` win where they differ. Sources and licenses
 - Ask instead of guessing: see `.factory/escalation.md`.
 - Never weaken, skip or delete a test, analyzer or the gate to make it pass.
 - Package versions only in `Directory.Packages.props`. A new package needs human approval.
-- Never commit secrets. Never push to `main`.
+- Never commit secrets. Merge or push to `main` only after the human approves.

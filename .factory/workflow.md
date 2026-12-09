@@ -10,9 +10,9 @@ State lives in files under `specs/NNNN-short-name/`, so any agent or session can
 | 4 Verify | implementer | gate output | `pwsh build/verify.ps1` exits 0 |
 | 5 Review | `roles/reviewer.md` | `review.md` | No blocking findings |
 | 6 Fix | implementer | commits | Back to step 4 |
-| 7 Hand over | implementer | pull request text | **Human merges** |
+| 7 Hand over | implementer | summary of the branch | **Human approves**, then the branch is merged into `main` |
 
-- Branch: `feature/NNNN-short-name`.
+- Branch: `feature/NNNN-short-name`. No pull requests: merge into `main` only after the human approves.
 - Run the review in a fresh session or subagent, so the author does not grade its own work.
 - After 3 verify/review rounds without success, stop and escalate.
 - Trivial fixes (typo, one-line bug with a test) may skip steps 1 and 2.

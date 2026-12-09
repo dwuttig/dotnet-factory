@@ -14,6 +14,9 @@ At the start of every session, read and apply these skills for the whole session
 They stay on until the human says to stop one ("stop caveman", "stop ponytail", "normal mode").
 The hard rules below and `.factory/` win where they differ. Sources and licenses: `.agents/skills/README.md`.
 
+## Repo skills
+Load when the step comes up (`.agents/skills/README.md`): `add-intent`, `write-spec`, `review`.
+
 ## Commands
 | Purpose | Command |
 |---|---|

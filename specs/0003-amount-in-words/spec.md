@@ -72,7 +72,7 @@ New service in `src/App.Contracts/Protos` (additive, nothing existing changes):
    can convert). b) Hard-coded in the client (one RPC less, can drift).
 
 ## Decisions
-- 2026-12-09: Daniel approved the spec with all recommended answers:
+- 2026-12-09: Daniel approved the spec with all recommended answers ("all recommended", project thread, 19:43 UTC):
   1. Currency follows the language: English dollar/cent, German Euro/Cent.
   2. `one dollar and twenty cents`; hyphens only inside 21 to 99.
   3. Zero cents are dropped, a zero main unit is kept.

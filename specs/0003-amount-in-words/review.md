@@ -133,10 +133,17 @@ Verdict: **1 blocking finding**, 7 optional findings.
   No test was deleted or weakened. There is no `#pragma`, `SuppressMessage` or `NoWarn` in the diff.
 
 ## Fix round 1
-- B1 fixed: "Convert" stays enabled and loads the languages first when the list is empty (`ConvertAsync_LanguagesNotLoaded_LoadsThemAndConverts`).
+- B1 fixed: "Convert" stays enabled and loads the languages first when the list is empty (`ConvertAsync_LanguagesNotLoaded_LoadsThemAndConverts`). Earlier catch: the plan risk contradicted AC8; lesson L-0004 proposes a planner rule.
 - O1 fixed: `einhunderteine Millionen`; O2 cases added to `AmountInWordsConverterTests`.
 - O3 fixed: RPC renamed to `ConvertAmount`.
 - O4 fixed: error messages carry no `(Parameter '...')` suffix.
 - O7 fixed: plan names match the code.
 - O5 not changed: the spec rejects surrounding spaces; left for the human.
 - O6 not changed: unexpected exceptions behave like the existing Greet command.
+
+## Learn step (after merging main with lessons L-0001 to L-0003)
+- L-0001: no doc in this branch claims a rule is enforced; `docs/architecture.md` only lists the slices.
+- L-0002: the spec decision now names where Daniel stated it.
+- L-0003: no process decision was made in this feature.
+- Gate failures: one failure (`ClientCore_UsesNoGatewayType`, `LanguageOption` in the gateway namespace), fixed in one round; no lesson needed.
+- B1: lesson L-0004 proposed (prose, needs the human).

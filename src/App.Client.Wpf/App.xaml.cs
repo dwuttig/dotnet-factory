@@ -1,5 +1,8 @@
 using System.Windows;
 using App.Client.Core;
+using App.Client.Intents;
+using App.Client.Intents.Gateways;
+using App.Client.Intents.Greeting;
 using App.Contracts;
 using Grpc.Net.Client;
 using Prism.Ioc;
@@ -20,5 +23,15 @@ public partial class ClientApplication
         var channel = GrpcChannel.ForAddress("https://localhost:7100");
         containerRegistry.RegisterInstance(new Greeter.GreeterClient(channel));
         containerRegistry.RegisterSingleton<IGreetingGateway, GrpcGreetingGateway>();
+
+        // Every intent handler is listed here; the dispatcher and the catalog share this list.
+        containerRegistry.RegisterSingleton<GreetIntentHandler>();
+        containerRegistry.RegisterSingleton<IIntentDispatcher>(container => new IntentDispatcher(IntentHandlers(container)));
+        containerRegistry.RegisterSingleton<IntentCatalog>(container => new IntentCatalog(IntentHandlers(container)));
     }
+
+    private static IIntentHandler[] IntentHandlers(IContainerProvider container) =>
+    [
+        container.Resolve<GreetIntentHandler>(),
+    ];
 }

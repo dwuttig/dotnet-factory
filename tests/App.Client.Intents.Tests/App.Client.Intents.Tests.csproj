@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\App.Client.Intents\App.Client.Intents.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-namespace App.Client.Core;
+namespace App.Client.Intents.Gateways;
 
 public interface IGreetingGateway
 {

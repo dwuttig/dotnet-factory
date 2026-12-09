@@ -20,8 +20,9 @@ Follow `.factory/workflow.md`: spec -> plan -> implement -> verify -> review -> 
 | `src/App.Contracts` | `.proto` files, the only client-server coupling | nothing |
 | `src/App.Server.Application` | business logic | nothing |
 | `src/App.Server` | host and gRPC adapters | Contracts, Server.Application |
-| `src/App.Client.Core` | view models, gateways (no WPF) | Contracts |
-| `src/App.Client.Wpf` | views and composition root | Contracts, Client.Core |
+| `src/App.Client.Intents` | intents, handlers, dispatcher, catalog, gateways (no WPF) | Contracts |
+| `src/App.Client.Core` | view models (no WPF) | Client.Intents |
+| `src/App.Client.Wpf` | views and composition root | Contracts, Client.Intents, Client.Core |
 
 ## Read when relevant
 - `docs/architecture.md`

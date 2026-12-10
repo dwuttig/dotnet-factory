@@ -1,6 +1,5 @@
 using App.Client.Intents;
 using App.Client.Intents.Amounts;
-using App.Client.Intents.Greeting;
 using Prism.Commands;
 using Prism.Mvvm;
 
@@ -9,8 +8,6 @@ namespace App.Client.Core;
 public sealed class MainViewModel : BindableBase
 {
     private readonly IIntentDispatcher _intents;
-    private string _name = string.Empty;
-    private string _result = string.Empty;
     private bool _isBusy;
     private string _amount = string.Empty;
     private IReadOnlyList<LanguageOption> _languages = [];
@@ -20,11 +17,8 @@ public sealed class MainViewModel : BindableBase
     public MainViewModel(IIntentDispatcher intents)
     {
         _intents = intents;
-        GreetCommand = new DelegateCommand(async () => await GreetAsync(), () => !IsBusy);
         ConvertCommand = new DelegateCommand(async () => await ConvertAsync(), () => !IsBusy);
     }
-
-    public DelegateCommand GreetCommand { get; }
 
     public DelegateCommand ConvertCommand { get; }
 
@@ -55,18 +49,6 @@ public sealed class MainViewModel : BindableBase
         private set => SetProperty(ref _amountInWords, value);
     }
 
-    public string Name
-    {
-        get => _name;
-        set => SetProperty(ref _name, value);
-    }
-
-    public string Result
-    {
-        get => _result;
-        private set => SetProperty(ref _result, value);
-    }
-
     public bool IsBusy
     {
         get => _isBusy;
@@ -74,26 +56,8 @@ public sealed class MainViewModel : BindableBase
         {
             if (SetProperty(ref _isBusy, value))
             {
-                GreetCommand.RaiseCanExecuteChanged();
                 ConvertCommand.RaiseCanExecuteChanged();
             }
-        }
-    }
-
-    public async Task GreetAsync()
-    {
-        IsBusy = true;
-        try
-        {
-            Result = await _intents.PerformAsync(new GreetIntent(Name));
-        }
-        catch (IntentFailedException exception)
-        {
-            Result = $"Error: {exception.Message}";
-        }
-        finally
-        {
-            IsBusy = false;
         }
     }
 

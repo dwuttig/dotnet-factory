@@ -1,7 +1,6 @@
 using App.Client.Intents;
 using App.Client.Intents.Amounts;
 using App.Client.Intents.Gateways;
-using App.Client.Intents.Greeting;
 
 namespace App.Client.Cli.Tests;
 
@@ -20,12 +19,6 @@ public class CliRunnerTests
             Failure is null ? Task.FromResult($"{amount}|{languageCode}") : Task.FromException<string>(Failure);
     }
 
-    private sealed class FakeGreetingGateway : IGreetingGateway
-    {
-        public Task<string> GreetAsync(string name, CancellationToken cancellationToken = default) =>
-            Task.FromResult($"Hello, {name}");
-    }
-
     private static async Task<(int Exit, string Out, string Err, string? Server)> RunAsync(
         string[] args, Exception? failure = null, string? environmentServer = null)
     {
@@ -36,7 +29,6 @@ public class CliRunnerTests
             var amounts = new FakeAmountGateway { Failure = failure };
             IIntentHandler[] handlers =
             [
-                new GreetIntentHandler(new FakeGreetingGateway()),
                 new ListLanguagesIntentHandler(amounts),
                 new ConvertAmountIntentHandler(amounts),
             ];
@@ -57,7 +49,6 @@ public class CliRunnerTests
         {
             Assert.That(exit, Is.EqualTo(0));
             Assert.That(output, Does.Contain("ConvertAmount\tConvert amount\tAsks the server"));
-            Assert.That(output, Does.Contain("Greet\tGreet\t"));
             Assert.That(output, Does.Contain("ListLanguages\tList languages\t"));
         });
     }
@@ -116,9 +107,9 @@ public class CliRunnerTests
     }
 
     [TestCase("Nope", "Unknown command")]
-    [TestCase("Greet --Nope x", "Unknown parameter")]
-    [TestCase("Greet", "Missing required parameter '--Name'")]
-    [TestCase("Greet --Name", "needs a value")]
+    [TestCase("ConvertAmount --Nope x", "Unknown parameter")]
+    [TestCase("ConvertAmount --Amount 1", "Missing required parameter '--LanguageCode'")]
+    [TestCase("ConvertAmount --Amount", "needs a value")]
     public async Task RunAsync_UsageProblem_PrintsMessageToStderrAndReturns2(string commandLine, string expected)
     {
         var (exit, output, error, _) = await RunAsync(commandLine.Split(' '));

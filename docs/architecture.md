@@ -36,13 +36,13 @@ flowchart TD
     VM[view model]
   end
   subgraph IntentsBox[App.Client.Intents]
-    Dispatcher[IIntentDispatcher] --> Handler[intent handler] --> Gateway["IGreetingGateway<br/>IAmountInWordsGateway"]
+    Dispatcher[IIntentDispatcher] --> Handler[intent handler] --> Gateway["IAmountInWordsGateway"]
   end
   subgraph ServerBox[App.Server]
-    Service["GreeterService<br/>AmountInWordsService"]
+    Service["AmountInWordsService"]
   end
   subgraph ServerAppBox[App.Server.Application]
-    Logic["GreetingComposer<br/>AmountInWordsConverter"]
+    Logic["AmountInWordsConverter"]
   end
   View -- binding --> VM -- intent --> Dispatcher
   Command -- intent --> Dispatcher
@@ -51,7 +51,7 @@ flowchart TD
 
 The same diagrams appear in `README.md`. Change both together.
 
-- Slices: greeting (spec 0001) and amount in words (spec 0003: `AmountInWordsService` -> `AmountInWordsConverter`).
+- Slice: amount in words (spec 0003: `AmountInWordsService` -> `AmountInWordsConverter`).
 - Client and server share only `App.Contracts`.
 - `App.Client.Cli` is a second client host (ADR 0003). It builds its commands from `IntentCatalog`, knows no WPF, Prism or view models (`CliLayerTests`, `LayeringTests`), and is what the end-to-end tests drive.
 - Business logic knows nothing about gRPC; view models know nothing about WPF.

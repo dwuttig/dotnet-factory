@@ -2,7 +2,6 @@ using App.Client.Cli;
 using App.Client.Intents;
 using App.Client.Intents.Amounts;
 using App.Client.Intents.Gateways;
-using App.Client.Intents.Greeting;
 using App.Contracts;
 using Grpc.Net.Client;
 
@@ -17,7 +16,6 @@ static (IIntentDispatcher, IntentCatalog) CreateSession(string address)
     // Every intent handler is listed here; the dispatcher and the catalog share this list.
     IIntentHandler[] handlers =
     [
-        new GreetIntentHandler(new GrpcGreetingGateway(new Greeter.GreeterClient(channel))),
         new ListLanguagesIntentHandler(amounts),
         new ConvertAmountIntentHandler(amounts),
     ];

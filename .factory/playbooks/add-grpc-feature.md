@@ -8,4 +8,4 @@
 7. View model: perform the intent through `IIntentDispatcher`, catch `IntentFailedException`; tests.
 8. View: XAML in `App.Client.Wpf`; register the gateway and the handler in `App.xaml.cs`, and add the handler to `IntentHandlers`.
 
-Reference slice: greeting (`specs/0001-greeting`).
+Reference slice: amount in words (`specs/0003-amount-in-words`).

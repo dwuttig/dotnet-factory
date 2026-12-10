@@ -3,10 +3,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="App" Width="400" Height="320">
   <StackPanel Margin="16">
-    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
-    <Button Content="Greet" Command="{Binding GreetCommand}" Margin="0,8" IsDefault="True" />
-    <TextBlock Text="{Binding Result}" TextWrapping="Wrap" />
-    <Separator Margin="0,16" />
     <Label Content="_Amount" Target="{Binding ElementName=AmountBox}" Padding="0" />
     <TextBox x:Name="AmountBox" Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}" />
     <Label Content="_Language" Target="{Binding ElementName=LanguageBox}" Padding="0" Margin="0,8,0,0" />

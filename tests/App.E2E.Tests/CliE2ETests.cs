@@ -48,18 +48,6 @@ public class CliE2ETests
     }
 
     [Test]
-    public async Task Greet_Name_PrintsGreeting()
-    {
-        var result = await CliProcess.RunAsync(ServerContainerFixture.ServerUrl, "Greet", "--Name", "Daniel");
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(result.ExitCode, Is.EqualTo(0), result.Error);
-            Assert.That(result.Output, Is.EqualTo("Hello, Daniel!"));
-        });
-    }
-
-    [Test]
     public async Task ListLanguages_NoServer_Returns1WithoutStackTrace()
     {
         var result = await CliProcess.RunAsync("http://127.0.0.1:1", "ListLanguages");

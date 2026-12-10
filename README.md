@@ -48,13 +48,13 @@ flowchart TD
     VM[view model]
   end
   subgraph IntentsBox[App.Client.Intents]
-    Dispatcher[IIntentDispatcher] --> Handler[intent handler] --> Gateway["IGreetingGateway<br/>IAmountInWordsGateway"]
+    Dispatcher[IIntentDispatcher] --> Handler[intent handler] --> Gateway["IAmountInWordsGateway"]
   end
   subgraph ServerBox[App.Server]
-    Service["GreeterService<br/>AmountInWordsService"]
+    Service["AmountInWordsService"]
   end
   subgraph ServerAppBox[App.Server.Application]
-    Logic["GreetingComposer<br/>AmountInWordsConverter"]
+    Logic["AmountInWordsConverter"]
   end
   View -- binding --> VM -- intent --> Dispatcher
   Command -- intent --> Dispatcher
@@ -86,7 +86,6 @@ The examples below use `App.Client.Cli` for either form. Parameter names are not
 ```text
 > App.Client.Cli list
 ConvertAmount	Convert amount	Asks the server to write a money amount in words in the given language.
-Greet	Greet	Asks the server to greet a person by name.
 ListLanguages	List languages	Lists the languages the server can write amounts in.
 
 > App.Client.Cli ListLanguages
@@ -107,15 +106,13 @@ one thousand two hundred thirty-four dollars and fifty-six cents
 > App.Client.Cli ConvertAmount --Amount 1234,56 --LanguageCode de
 eintausendzweihundertvierunddreißig Euro und sechsundfünfzig Cent
 
-> App.Client.Cli Greet --Name Daniel
-Hello, Daniel!
+> App.Client.Cli ConvertAmount --Amount 1,20 --LanguageCode en --server http://localhost:8080
+one dollar and twenty cents
 
-> App.Client.Cli Greet --Name Daniel --server http://localhost:8080
-Hello, Daniel!
-
-> App.Client.Cli Greet --help
-Greet: Asks the server to greet a person by name.
-  --Name (required) The name of the person to greet.
+> App.Client.Cli ConvertAmount --help
+ConvertAmount: Asks the server to write a money amount in words in the given language.
+  --Amount (required) A non-negative amount with at most two decimals, for example 1,20.
+  --LanguageCode (required) The code of a language from List languages, for example en.
 ```
 
 - Amounts accept a comma or a dot as decimal separator, with at most two decimals and no thousands separator.
@@ -134,12 +131,12 @@ Amount must be a number from 0 to 999999999.99 with at most two decimals.
 Unknown language 'xx'.
 (exit 1)
 
-> App.Client.Cli Greet --server http://localhost:9999 --Name Daniel
+> App.Client.Cli ListLanguages --server http://localhost:9999
 Error connecting to subchannel.
 (exit 1, no server there)
 
-> App.Client.Cli Greet
-Missing required parameter '--Name' for Greet.
+> App.Client.Cli ConvertAmount --Amount 5
+Missing required parameter '--LanguageCode' for ConvertAmount.
 (exit 2)
 ```
 
